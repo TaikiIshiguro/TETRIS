@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLOCK DROP — 落ちものパズル</title>
+  <meta name="description" content="ブラウザで遊べる一人用の落ちものパズルゲーム。キーボードとゲームパッドに対応。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">BLOCK DROP</h1>
+    <p class="site-lead">落ちものパズル</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-side" aria-label="ホールドと成績">
+      <div class="card">
+        <h2 class="card-title">ホールド</h2>
+        <canvas id="hold" width="120" height="80" aria-label="ホールド中のピース"></canvas>
+      </div>
+      <div class="card">
+        <h2 class="card-title">成績</h2>
+        <dl class="stats">
+          <div><dt>スコア</dt><dd id="score">0</dd></div>
+          <div><dt>ハイスコア</dt><dd id="highscore">0</dd></div>
+          <div><dt>レベル</dt><dd id="level">1</dd></div>
+          <div><dt>ライン</dt><dd id="lines">0</dd></div>
+        </dl>
+      </div>
+      <p id="action-text" class="action-text" aria-live="polite"></p>
+    </section>
+
+    <section class="panel panel-field" aria-label="プレイフィールド">
+      <div class="field-wrap">
+        <canvas id="field" width="300" height="600" aria-label="プレイフィールド"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-box">
+            <p id="overlay-title" class="overlay-title">BLOCK DROP</p>
+            <p id="overlay-text" class="overlay-text">Enter キー / ゲームパッドの START で開始</p>
+            <button id="start-btn" class="btn btn-primary" type="button">ゲームを開始</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel-side" aria-label="ネクストと設定">
+      <div class="card">
+        <h2 class="card-title">ネクスト</h2>
+        <canvas id="next" width="120" height="360" aria-label="次に出るピース"></canvas>
+      </div>
+      <div class="card">
+        <h2 class="card-title">音量</h2>
+        <div class="volume">
+          <label for="vol-bgm">BGM <output id="vol-bgm-out" for="vol-bgm">50</output></label>
+          <input id="vol-bgm" type="range" min="0" max="100" step="5" value="50">
+          <label for="vol-se">効果音 <output id="vol-se-out" for="vol-se">70</output></label>
+          <input id="vol-se" type="range" min="0" max="100" step="5" value="70">
+          <button id="mute-btn" class="btn btn-secondary" type="button" aria-pressed="false">ミュート</button>
+        </div>
+      </div>
+      <div class="card">
+        <p id="pad-status" class="pad-status">ゲームパッド：未接続</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">操作方法</h2>
+    <table class="controls-table">
+      <thead>
+        <tr><th scope="col">操作</th><th scope="col">キーボード</th><th scope="col">ゲームパッド</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>左右移動</td><td>← / →</td><td>十字キー左右 / 左スティック</td></tr>
+        <tr><td>ソフトドロップ</td><td>↓</td><td>十字キー下</td></tr>
+        <tr><td>ハードドロップ</td><td>Space</td><td>十字キー上</td></tr>
+        <tr><td>右回転</td><td>↑ / X</td><td>A（下ボタン）/ X（左ボタン）</td></tr>
+        <tr><td>左回転</td><td>Z / Ctrl</td><td>B（右ボタン）/ Y（上ボタン）</td></tr>
+        <tr><td>ホールド</td><td>C / Shift</td><td>LB / RB</td></tr>
+        <tr><td>開始・一時停止</td><td>Enter / Esc / F1</td><td>START</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="site-footer">
+    <p>BGM・効果音は Web Audio API でブラウザ内合成したオリジナル音源です。</p>
+  </footer>
+
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
